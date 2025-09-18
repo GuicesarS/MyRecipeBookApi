@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using MyRecipeBook.Application.SharedValidators;
 using MyRecipeBook.Communication.Requests;
 using MyRecipeBook.Exceptions;
 
@@ -12,7 +13,7 @@ public class RegisterUserValidator : AbstractValidator<RequestRegisterUserJson>
 
         RuleFor(x => x.Email).NotEmpty().WithMessage(ResourceMessageException.EMAIL_EMPTY);
 
-        RuleFor(x => x.Password.Length).GreaterThanOrEqualTo(6).WithMessage(ResourceMessageException.PASSWORD_INVALID);
+        RuleFor(x => x.Password).SetValidator(new PasswordValidator<RequestRegisterUserJson>());
 
         When(user => string.IsNullOrEmpty(user.Email) == false, () =>
         {

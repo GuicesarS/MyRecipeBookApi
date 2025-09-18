@@ -1,15 +1,16 @@
-﻿using System.Security.Cryptography;
+﻿using MyRecipeBook.Domain.Security.Cryptography;
+using System.Security.Cryptography;
 using System.Text;
 
-namespace MyRecipeBook.Application.Services.Cryptografy;
+namespace MyRecipeBook.Infrastructure.Security.Cryptografy;
 
-public class PasswordEncripter
+public class Sha512Encripter : IPasswordEncrypter
 {
     private readonly string _additionalKey;
-    public PasswordEncripter(string additionalKey) => _additionalKey = additionalKey;
+    public Sha512Encripter(string additionalKey) => _additionalKey = additionalKey;
     public string Encrypt(string password)
     {
-        
+
         var newPassword = $"{password}{_additionalKey}";
 
         var bytes = Encoding.UTF8.GetBytes(newPassword);
@@ -29,7 +30,4 @@ public class PasswordEncripter
         return sb.ToString();
 
     }
-
 }
-
-

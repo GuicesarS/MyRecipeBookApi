@@ -1,9 +1,10 @@
-﻿using MyRecipeBook.Application.Services.Cryptografy;
+﻿using MyRecipeBook.Domain.Security.Cryptography;
+using MyRecipeBook.Infrastructure.Security.Cryptografy;
 
 namespace CommonTestUtilities.Cryptography;
 
 public class PasswordEncripterBuilder
 {
-    public static PasswordEncripter Build() => new PasswordEncripter("abc1234");
+    public static IPasswordEncrypter Build() => new Sha512Encripter("abc1234");
    
 }
