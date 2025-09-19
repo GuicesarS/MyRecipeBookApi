@@ -10,14 +10,14 @@ using MyRecipeBook.Exceptions.ExceptionsBase;
 
 namespace MyRecipeBook.Application.UseCases.User.ChangePassoword;
 
-public class ChangePassowordUseCase : IChangePasswordUseCase
+public class ChangePasswordUseCase : IChangePasswordUseCase
 {
     private readonly ILoggedUser _loggedUser;
     private readonly IPasswordEncrypter _passwordEncripter;
     private readonly IUserUpdateOnlyRepository _repository;
     private readonly IUnitOfWork _unitOfWork;
 
-    public ChangePassowordUseCase(
+    public ChangePasswordUseCase(
         ILoggedUser loggedUser,
         IPasswordEncrypter passwordEncripter,
         IUserUpdateOnlyRepository repository,

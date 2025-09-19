@@ -72,13 +72,13 @@ public class ChangePasswordUseCaseTest
         var passwordEncripter = PasswordEncripterBuilder.Build();
         user.Password.Should().Be(passwordEncripter.Encrypt(password));
     }
-    private static ChangePassowordUseCase CreateUseCase(MyRecipeBook.Domain.Entities.User user)
+    private static ChangePasswordUseCase CreateUseCase(MyRecipeBook.Domain.Entities.User user)
     {
         var unitOfWork = UnitOfWorkBuilder.Build();
         var userUpdateOnlyRepository = new UserUpdateOnlyRepositoryBuilder().GetById(user).Build();
         var loggedUser = LoggedUserBuilder.Build(user);
         var passwordEncripter = PasswordEncripterBuilder.Build();
 
-        return new ChangePassowordUseCase(loggedUser, passwordEncripter, userUpdateOnlyRepository, unitOfWork);
+        return new ChangePasswordUseCase(loggedUser, passwordEncripter, userUpdateOnlyRepository, unitOfWork);
     }
 }
