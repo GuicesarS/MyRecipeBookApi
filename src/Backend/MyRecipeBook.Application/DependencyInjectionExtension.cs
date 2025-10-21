@@ -2,11 +2,13 @@
 using Microsoft.Extensions.DependencyInjection;
 using MyRecipeBook.Application.Services.Automapper;
 using MyRecipeBook.Application.UseCases.Login.DoLogin;
+using MyRecipeBook.Application.UseCases.Recipe.Register;
 using MyRecipeBook.Application.UseCases.User.ChangePassoword;
 using MyRecipeBook.Application.UseCases.User.ChangePassword;
 using MyRecipeBook.Application.UseCases.User.Profile;
 using MyRecipeBook.Application.UseCases.User.Register;
 using MyRecipeBook.Application.UseCases.User.Update;
+using Sqids;
 
 namespace MyRecipeBook.Application;
 
@@ -14,14 +16,20 @@ public static class DependencyInjectionExtension
 {
     public static void AddAplication(this IServiceCollection services, IConfiguration configuration)
     {
-        AddAutomapper(services);
+        AddAutomapper(services, configuration);
         AddUseCases(services);
     }
-    private static void AddAutomapper(IServiceCollection services)
+    private static void AddAutomapper(IServiceCollection services, IConfiguration configuration)
     {
+        var sqids = new SqidsEncoder<long>(new()
+        {
+            MinLength = 3,
+            Alphabet = configuration.GetValue<string>("Settings:IdCryptographyAlphabet")!
+        });
+
         services.AddScoped(option => new AutoMapper.MapperConfiguration(options =>
         {
-            options.AddProfile(new AutoMapping());
+            options.AddProfile(new AutoMapping(sqids));
         }).CreateMapper());
     }
     private static void AddUseCases(IServiceCollection services)
@@ -31,6 +39,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IGetUserProfileUseCase, GetUserProfileUseCase>();
         services.AddScoped<IUpdateUserUseCase, UpdateUserUseCase>();
         services.AddScoped<IChangePasswordUseCase, ChangePasswordUseCase>();
+        services.AddScoped<IRegisterRecipeUseCase, RegisterRecipeUseCase>();
 
     }
 }
