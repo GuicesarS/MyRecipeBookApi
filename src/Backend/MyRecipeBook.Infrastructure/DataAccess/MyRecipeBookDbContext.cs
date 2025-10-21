@@ -8,7 +8,7 @@ public class MyRecipeBookDbContext : DbContext
     public MyRecipeBookDbContext(DbContextOptions options) : base(options) { }
 
     public DbSet<User> Users { get; set; } = null!;
-    public DbSet<User> Recipes { get; set; } = null!;
+    public DbSet<Recipe> Recipes { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
