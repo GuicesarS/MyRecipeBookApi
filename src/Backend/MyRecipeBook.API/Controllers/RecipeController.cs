@@ -7,7 +7,7 @@ using MyRecipeBook.Communication.Responses;
 namespace MyRecipeBook.API.Controllers;
 
 [AuthenticatedUser]
-public class RecipeController : ControllerBase
+public class RecipeController : MyRecipeBookBaseController
 {
     [HttpPost]
     [ProducesResponseType(typeof(ResponseRegisteredRecipeJson), StatusCodes.Status201Created)]
