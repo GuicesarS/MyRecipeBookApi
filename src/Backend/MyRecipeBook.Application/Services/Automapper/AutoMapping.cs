@@ -38,7 +38,12 @@ public class AutoMapping : Profile
     private void DomainToResponse()
     {
         CreateMap<Domain.Entities.User, ResponseUserProfileJson>();
+
         CreateMap<Domain.Entities.Recipe, ResponseRegiteredRecipeJson>()
            .ForMember(destination => destination.Id, options => options.MapFrom(source => _idEncoder.Encode(source.Id)));
+
+        CreateMap<Domain.Entities.Recipe, ResponseShortRecipeJson>()
+           .ForMember(destination => destination.Id, options => options.MapFrom(source => _idEncoder.Encode(source.Id)))
+           .ForMember(destination => destination.AmountIngredients, options => options.MapFrom(source => source.Ingredients.Count));
     }
 }

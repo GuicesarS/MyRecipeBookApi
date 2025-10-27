@@ -19,6 +19,7 @@ public sealed class RecipeRepository : IRecipeWriteOnlyRepository, IRecipeReadOn
        var query = _dbContext
             .Recipes
             .AsNoTracking()
+            .Include(recipe => recipe.Ingredients)
             .Where(recipe => recipe.Active && recipe.UserId == user.Id);
         
         if(filters.Difficulties.Any())
