@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Microsoft.Extensions.Options;
 using MyRecipeBook.Application.UseCases.Recipe.Filter;
 using MyRecipeBook.Communication.Requests;
 using MyRecipeBook.Communication.Responses;
@@ -34,10 +33,10 @@ public class FilterRecipeUseCase : IFilterRecipeUseCase
 
         var filters = new Domain.Dtos.FilterRecipesDTO
         {
-           RecipeTitle_Ingredient = request.RecipeTitle_Ingredient,
-           CookingTimes = request.CookingTimes.Distinct().Select(c => (Domain.Enums.CookingTime)c).ToList(),
-           Difficulties = request.Difficulties.Distinct().Select(c => (Domain.Enums.Difficulty)c).ToList(),
-           DishTypes = request.DishTypes.Distinct().Select(c => (Domain.Enums.DishType)c).ToList()
+            RecipeTitle_Ingredient = request.RecipeTitle_Ingredient,
+            CookingTimes = request.CookingTimes.Distinct().Select(c => (Domain.Enums.CookingTime)c).ToList(),
+            Difficulties = request.Difficulties.Distinct().Select(c => (Domain.Enums.Difficulty)c).ToList(),
+            DishTypes = request.DishTypes.Distinct().Select(c => (Domain.Enums.DishType)c).ToList()
         };
 
         var recipes = await _repository.Filter(loggedUser, filters);
