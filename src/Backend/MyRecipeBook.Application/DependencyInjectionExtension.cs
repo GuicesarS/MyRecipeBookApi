@@ -4,6 +4,7 @@ using MyRecipeBook.Application.Services.Automapper;
 using MyRecipeBook.Application.UseCases.Filter;
 using MyRecipeBook.Application.UseCases.Login.DoLogin;
 using MyRecipeBook.Application.UseCases.Recipe.Filter;
+using MyRecipeBook.Application.UseCases.Recipe.GetbyId;
 using MyRecipeBook.Application.UseCases.Recipe.Register;
 using MyRecipeBook.Application.UseCases.User.ChangePassoword;
 using MyRecipeBook.Application.UseCases.User.ChangePassword;
@@ -18,10 +19,20 @@ public static class DependencyInjectionExtension
 {
     public static void AddAplication(this IServiceCollection services, IConfiguration configuration)
     {
-        AddAutomapper(services, configuration);
+        AddAutomapper(services);
+        AddIdEncoder(services, configuration);
         AddUseCases(services);
     }
-    private static void AddAutomapper(IServiceCollection services, IConfiguration configuration)
+    private static void AddAutomapper(IServiceCollection services)
+    {
+        services.AddScoped(option => new AutoMapper.MapperConfiguration(autoMapperOptions =>
+        {
+            var sqids = option.GetService<SqidsEncoder<long>>()!;
+
+            autoMapperOptions.AddProfile(new AutoMapping(sqids));
+        }).CreateMapper());
+    }
+    private static void AddIdEncoder(IServiceCollection services, IConfiguration configuration)
     {
         var sqids = new SqidsEncoder<long>(new()
         {
@@ -29,10 +40,7 @@ public static class DependencyInjectionExtension
             Alphabet = configuration.GetValue<string>("Settings:IdCryptographyAlphabet")!
         });
 
-        services.AddScoped(option => new AutoMapper.MapperConfiguration(options =>
-        {
-            options.AddProfile(new AutoMapping(sqids));
-        }).CreateMapper());
+        services.AddSingleton(sqids);
     }
     private static void AddUseCases(IServiceCollection services)
     {
@@ -43,6 +51,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IChangePasswordUseCase, ChangePasswordUseCase>();
         services.AddScoped<IRegisterRecipeUseCase, RegisterRecipeUseCase>();
         services.AddScoped<IFilterRecipeUseCase, FilterRecipeUseCase>();
+        services.AddScoped<IGetRecipeByIdUseCase, GetRecipeByIdUseCase>();
 
     }
 }

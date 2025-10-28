@@ -2,7 +2,7 @@
 
 namespace MyRecipeBook.Application.UseCases.Recipe.GetbyId;
 
-public interface IGetRecieByIdUseCase
+public interface IGetRecipeByIdUseCase
 {
     Task<ResponseRecipesJson> Execute(long recipeId);
 }
