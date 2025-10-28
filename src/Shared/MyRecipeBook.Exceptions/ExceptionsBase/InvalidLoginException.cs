@@ -1,4 +1,6 @@
-﻿namespace MyRecipeBook.Exceptions.ExceptionsBase;
+﻿using System.Net;
+
+namespace MyRecipeBook.Exceptions.ExceptionsBase;
 
 public class InvalidLoginException : MyRecipeBookException
 {
@@ -6,4 +8,7 @@ public class InvalidLoginException : MyRecipeBookException
     {
 
     }
+    public override IList<string> GetErrorMessages() => [Message];
+    public override HttpStatusCode GetStatusCode() => HttpStatusCode.Unauthorized;
+
 }

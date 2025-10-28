@@ -7,7 +7,7 @@ using MyRecipeBook.Exceptions.ExceptionsBase;
 
 namespace MyRecipeBook.Application.UseCases.Recipe.GetbyId;
 
-internal class GetRecieByIdUseCase : IGetRecieByIdUseCase
+public class GetRecieByIdUseCase : IGetRecieByIdUseCase
 {
     private readonly IMapper _mapper;
     private readonly ILoggedUser _loggedUser;

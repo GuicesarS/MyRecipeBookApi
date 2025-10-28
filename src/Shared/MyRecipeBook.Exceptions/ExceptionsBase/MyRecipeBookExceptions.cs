@@ -1,8 +1,10 @@
-﻿namespace MyRecipeBook.Exceptions.ExceptionsBase;
+﻿using System.Net;
 
-public class MyRecipeBookException : SystemException
+namespace MyRecipeBook.Exceptions.ExceptionsBase;
+
+public abstract class MyRecipeBookException : SystemException
 {
-    public MyRecipeBookException(string message): base(message)
-    {
-    }
+    public MyRecipeBookException(string message): base(message) { }
+    public abstract IList<string> GetErrorMessages();
+    public abstract HttpStatusCode GetStatusCode();
 }

@@ -31,7 +31,7 @@ public class AuthenticatedUserFilter : IAsyncAuthorizationFilter
             var exist = await _repository.ExistActiveUserWithIdentifier(userIdentifier);
             if (exist.IsFalse())
             {
-                throw new MyRecipeBookException(ResourceMessageException.USER_WITHOUT_PERMISSION_ACCESS_RESOURCE);
+                throw new UnauthorizedException(ResourceMessageException.USER_WITHOUT_PERMISSION_ACCESS_RESOURCE);
             }
         }
         catch (SecurityTokenExpiredException)
@@ -58,7 +58,7 @@ public class AuthenticatedUserFilter : IAsyncAuthorizationFilter
 
         if (string.IsNullOrEmpty(authentication))
         {
-            throw new MyRecipeBookException(ResourceMessageException.NO_TOKEN);
+            throw new UnauthorizedException(ResourceMessageException.NO_TOKEN);
         }
 
         return authentication["Bearer ".Length..].Trim();

@@ -37,8 +37,8 @@ public class RegisterUserUseCaseTest
         Func<Task> act = async () => await useCase.Execute(request);
 
        (await act.Should().ThrowAsync<ErrorOnValidationException>())
-            .Where(e => e.ErrorMessages.Count == 1 &&
-            e.ErrorMessages.Contains(ResourceMessageException.EMAIL_ALREADY_REGISTERED));
+            .Where(e => e.GetErrorMessages().Count == 1 &&
+            e.GetErrorMessages().Contains(ResourceMessageException.EMAIL_ALREADY_REGISTERED));
     }
 
     [Fact]
@@ -52,9 +52,9 @@ public class RegisterUserUseCaseTest
         Func<Task> act = async () => await useCase.Execute(request);
 
         (await act.Should().ThrowAsync<ErrorOnValidationException>())
-             .Where(e => e.ErrorMessages.Count == 1 &&
-             e.ErrorMessages.Contains(ResourceMessageException.NAME_EMPTY));
-    }
+             .Where(e => e.GetErrorMessages().Count == 1 &&
+             e.GetErrorMessages().Contains(ResourceMessageException.NAME_EMPTY));
+    }   
 
     private static RegisterUserUseCase CreateUseCase(string? email = null)
     {

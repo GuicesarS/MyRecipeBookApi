@@ -43,8 +43,8 @@ public class UpdateUserUseCaseTest
         Func<Task> act = async () => { await useCase.Execute(request); };
 
         (await act.Should().ThrowAsync<ErrorOnValidationException>())
-            .Where(e => e.ErrorMessages.Count == 1 && 
-            e.ErrorMessages.Contains(ResourceMessageException.NAME_EMPTY));
+            .Where(e => e.GetErrorMessages().Count == 1 && 
+            e.GetErrorMessages().Contains(ResourceMessageException.NAME_EMPTY));
 
         user.Name.Should().NotBe(request.Name);
         user.Email.Should().NotBe(request.Email);
@@ -63,8 +63,8 @@ public class UpdateUserUseCaseTest
         Func<Task> act = async () => { await useCase.Execute(request); };
 
         (await act.Should().ThrowAsync<ErrorOnValidationException>())
-            .Where(e => e.ErrorMessages.Count == 1 &&
-            e.ErrorMessages.Contains(ResourceMessageException.EMAIL_ALREADY_REGISTERED));
+            .Where(e => e.GetErrorMessages().Count == 1 &&
+            e.GetErrorMessages().Contains(ResourceMessageException.EMAIL_ALREADY_REGISTERED));
 
         user.Name.Should().NotBe(request.Name);
         user.Email.Should().NotBe(request.Email);

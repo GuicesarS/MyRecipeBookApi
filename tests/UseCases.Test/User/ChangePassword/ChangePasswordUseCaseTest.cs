@@ -47,8 +47,8 @@ public class ChangePasswordUseCaseTest
         Func<Task> act = async () => { await useCase.Execute(request); };
 
         (await act.Should().ThrowAsync<ErrorOnValidationException>())
-            .Where(e => e.ErrorMessages.Count == 1 &&
-            e.ErrorMessages.Contains(ResourceMessageException.PASSWORD_EMPTY));
+            .Where(e => e.GetErrorMessages().Count == 1 &&
+            e.GetErrorMessages().Contains(ResourceMessageException.PASSWORD_EMPTY));
 
         var passwordEncripter = PasswordEncripterBuilder.Build();
         user.Password.Should().Be(passwordEncripter.Encrypt(password));
@@ -66,8 +66,8 @@ public class ChangePasswordUseCaseTest
         Func<Task> act = async () => { await useCase.Execute(request); };
 
         (await act.Should().ThrowAsync<ErrorOnValidationException>())
-            .Where(e => e.ErrorMessages.Count == 1 &&
-            e.ErrorMessages.Contains(ResourceMessageException.PASSWORD_DIFFERENT_CURRENT_PASSWORD));
+            .Where(e => e.GetErrorMessages().Count == 1 &&
+            e.GetErrorMessages().Contains(ResourceMessageException.PASSWORD_DIFFERENT_CURRENT_PASSWORD));
 
         var passwordEncripter = PasswordEncripterBuilder.Build();
         user.Password.Should().Be(passwordEncripter.Encrypt(password));
