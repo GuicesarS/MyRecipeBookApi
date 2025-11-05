@@ -36,7 +36,7 @@ public class UpdateRecipeUseCase : IUpdateRecipeUseCase
         var recipe = await _repository.GetRecipeById(loggedUser, recipeId);
 
         if (recipe is null)
-            throw new DirectoryNotFoundException(ResourceMessageException.RECIPE_NOT_FOUND);
+            throw new NotFoundException(ResourceMessageException.RECIPE_NOT_FOUND);
 
         recipe.Ingredients.Clear();
         recipe.Instructions.Clear();

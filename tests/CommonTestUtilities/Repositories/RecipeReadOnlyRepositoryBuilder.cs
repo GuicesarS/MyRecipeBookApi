@@ -20,7 +20,7 @@ public class RecipeReadOnlyRepositoryBuilder
     public RecipeReadOnlyRepositoryBuilder GetById(User user, Recipe recipe)
     {
         if (recipe is not null)
-            _repository.Setup(repository => repository.GetRecieById(user, recipe.Id)).ReturnsAsync(recipe);
+            _repository.Setup(repository => repository.GetRecipeById(user, recipe.Id)).ReturnsAsync(recipe);
 
         return this;
     }
