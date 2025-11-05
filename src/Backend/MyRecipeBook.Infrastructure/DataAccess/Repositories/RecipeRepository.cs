@@ -1,11 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Query;
 using MyRecipeBook.Domain.Dtos;
 using MyRecipeBook.Domain.Entities;
 using MyRecipeBook.Domain.Extensions;
 using MyRecipeBook.Domain.Repositories.Recipe;
 
 namespace MyRecipeBook.Infrastructure.DataAccess.Repositories;
-public sealed class RecipeRepository : IRecipeWriteOnlyRepository, IRecipeReadOnlyRepository
+public sealed class RecipeRepository : IRecipeWriteOnlyRepository, IRecipeReadOnlyRepository, IRecipeUpdateOnlyRepository
 {
     private readonly MyRecipeBookDbContext _dbContext;
 
@@ -52,15 +53,28 @@ public sealed class RecipeRepository : IRecipeWriteOnlyRepository, IRecipeReadOn
         return await query.ToListAsync();
     }
 
-    public async Task<Recipe?> GetRecieById(User user, long recipeId)
+    async Task<Recipe?> IRecipeReadOnlyRepository.GetRecipeById(User user, long recipeId)
     {
-        return await _dbContext
-             .Recipes
+        return await GetFullRecipe()
              .AsNoTracking()
+             .FirstOrDefaultAsync(recipe => recipe.Active && recipe.Id == recipeId && recipe.UserId == user.Id);
+    }
+
+    async Task<Recipe?> IRecipeUpdateOnlyRepository.GetRecipeById(User user, long recipeId)
+    {
+        return await GetFullRecipe()
+            .FirstOrDefaultAsync(recipe => recipe.Active && recipe.Id == recipeId && recipe.UserId == user.Id);
+    }
+
+    public void Update(Recipe recipe) => _dbContext.Recipes.Update(recipe);
+
+    private IIncludableQueryable<Recipe, IList<DishType>> GetFullRecipe()
+    {
+        return _dbContext
+             .Recipes
              .Include(recipe => recipe.Ingredients)
              .Include(recipe => recipe.Instructions)
-             .Include(recipe => recipe.DishTypes)
-             .FirstOrDefaultAsync(
-              recipe => recipe.Active && recipe.Id == recipeId && recipe.UserId == user.Id);
+             .Include(recipe => recipe.DishTypes);
     }
+
 }
