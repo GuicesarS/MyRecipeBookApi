@@ -2,6 +2,7 @@
 using MyRecipeBook.Domain.Repositories.Recipe;
 using MyRecipeBook.Domain.Services.LoggedUser;
 using MyRecipeBook.Exceptions;
+using MyRecipeBook.Exceptions.ExceptionsBase;
 
 namespace MyRecipeBook.Application.UseCases.Recipe.Delete;
 
@@ -30,7 +31,7 @@ public class DeleteRecipeUseCase : IDeleteRecipeUseCase
         var recipe = await _repositoryRead.GetRecieById(loggerUser, recipeId);
 
         if (recipe is null)
-            throw new DirectoryNotFoundException(ResourceMessageException.RECIPE_NOT_FOUND);
+            throw new NotFoundException(ResourceMessageException.RECIPE_NOT_FOUND);
 
         await _repositoryWrite.Delete(recipeId);
 

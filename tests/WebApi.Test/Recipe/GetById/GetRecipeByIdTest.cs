@@ -4,7 +4,6 @@ using FluentAssertions;
 using MyRecipeBook.Exceptions;
 using System.Globalization;
 using System.Net;
-using System.Runtime.CompilerServices;
 using System.Text.Json;
 using WebApi.Test.InlineData;
 
