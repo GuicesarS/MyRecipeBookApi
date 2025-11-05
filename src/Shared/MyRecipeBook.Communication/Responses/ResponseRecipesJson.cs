@@ -2,5 +2,5 @@
 
 public class ResponseRecipesJson
 {
-    public IList<ResponseShortRecipeJson> Recipes { get; set; }
+    public IList<ResponseShortRecipeJson> Recipes { get; set; } = [];
 }

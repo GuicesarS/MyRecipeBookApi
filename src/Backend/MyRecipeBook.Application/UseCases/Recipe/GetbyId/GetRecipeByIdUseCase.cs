@@ -22,7 +22,7 @@ public class GetRecipeByIdUseCase : IGetRecipeByIdUseCase
         _loggedUser = loggedUser;
         _repository = repository;
     }
-    public async Task<ResponseRecipesJson> Execute(long recipeId)
+    public async Task<ResponseRecipeJson> Execute(long recipeId)
     {
         var loggedUser = await _loggedUser.User();
 
@@ -31,6 +31,6 @@ public class GetRecipeByIdUseCase : IGetRecipeByIdUseCase
         if (recipe is null)
             throw new NotFoundException(ResourceMessageException.RECIPE_NOT_FOUND);
 
-        return _mapper.Map<ResponseRecipesJson>(recipe);
+        return _mapper.Map<ResponseRecipeJson>(recipe);
     }
 }

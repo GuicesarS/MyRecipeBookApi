@@ -52,7 +52,10 @@ public class RecipeController : MyRecipeBookBaseController
 
         var response = await useCase.Execute(id);
 
-        return Ok(null);
+        if (response is null)
+            return NotFound();
+
+        return Ok(response);
     }
 
 
