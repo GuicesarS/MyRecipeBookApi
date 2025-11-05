@@ -26,7 +26,7 @@ public class GetRecipeByIdUseCase : IGetRecipeByIdUseCase
     {
         var loggedUser = await _loggedUser.User();
 
-        var recipe = await _repository.GetRecieById(loggedUser, recipeId);
+        var recipe = await _repository.GetRecipeById(loggedUser, recipeId);
 
         if (recipe is null)
             throw new NotFoundException(ResourceMessageException.RECIPE_NOT_FOUND);

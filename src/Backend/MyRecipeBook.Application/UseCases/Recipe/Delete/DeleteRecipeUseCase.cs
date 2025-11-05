@@ -28,7 +28,7 @@ public class DeleteRecipeUseCase : IDeleteRecipeUseCase
     {
         var loggerUser = await _loggerUser.User();
 
-        var recipe = await _repositoryRead.GetRecieById(loggerUser, recipeId);
+        var recipe = await _repositoryRead.GetRecipeById(loggerUser, recipeId);
 
         if (recipe is null)
             throw new NotFoundException(ResourceMessageException.RECIPE_NOT_FOUND);
