@@ -27,7 +27,7 @@ public class RecipeController : MyRecipeBookBaseController
     }
 
     [HttpPost("filter")]
-    [ProducesResponseType(typeof(ResponseRecipesJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseRecipeJson), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
 
     public async Task<IActionResult> Filter(

@@ -1,6 +1,6 @@
 ﻿namespace MyRecipeBook.Communication.Responses;
 
-public class ResponseShortRecipeJson
+public class ResponseShortRecipeJson 
 {
     public string Id { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;
