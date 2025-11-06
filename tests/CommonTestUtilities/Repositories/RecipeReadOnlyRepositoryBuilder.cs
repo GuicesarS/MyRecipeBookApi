@@ -24,6 +24,13 @@ public class RecipeReadOnlyRepositoryBuilder
 
         return this;
     }
-       
+
+    public RecipeReadOnlyRepositoryBuilder GetForDashboard(User user, IList<Recipe> recipe)
+    {
+        _repository.Setup(repository => repository.GetForDashboard(user)).ReturnsAsync(recipe);
+
+        return this;
+    }
+
     public IRecipeReadOnlyRepository Build() => _repository.Object;
 }
