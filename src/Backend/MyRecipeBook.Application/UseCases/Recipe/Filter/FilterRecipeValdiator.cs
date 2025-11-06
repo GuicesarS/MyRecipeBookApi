@@ -2,7 +2,7 @@
 using MyRecipeBook.Communication.Requests;
 using MyRecipeBook.Exceptions;
 
-namespace MyRecipeBook.Application.UseCases.Filter;
+namespace MyRecipeBook.Application.UseCases.Recipe.Filter;
 
 public class FilterRecipeValdiator : AbstractValidator<RequestFilterRecipeJson>
 {

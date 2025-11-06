@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using MyRecipeBook.Application.UseCases.Recipe.Filter;
+using MyRecipeBook.Application.UseCases.Filter;
 using MyRecipeBook.Communication.Requests;
 using MyRecipeBook.Communication.Responses;
 using MyRecipeBook.Domain.Extensions;
@@ -7,7 +7,7 @@ using MyRecipeBook.Domain.Repositories.Recipe;
 using MyRecipeBook.Domain.Services.LoggedUser;
 using MyRecipeBook.Exceptions.ExceptionsBase;
 
-namespace MyRecipeBook.Application.UseCases.Filter;
+namespace MyRecipeBook.Application.UseCases.Recipe.Filter;
 
 public class FilterRecipeUseCase : IFilterRecipeUseCase
 {
