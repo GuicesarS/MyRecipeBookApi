@@ -48,7 +48,7 @@ public class FilterRecipeUseCase : IFilterRecipeUseCase
 
     private void Validate(RequestFilterRecipeJson request)
     {
-        var validator = new FilterRecipeValdiator();
+        var validator = new FilterRecipeValidator();
 
         var result = validator.Validate(request);
 
