@@ -2,7 +2,7 @@
 using MyRecipeBook.Communication.Requests;
 using MyRecipeBook.Communication.Responses;
 using MyRecipeBook.Domain.Extensions;
-using MyRecipeBook.Domain.Services.OpenAI;
+using MyRecipeBook.Domain.Services.GoogleAI;
 using MyRecipeBook.Exceptions.ExceptionsBase;
 
 namespace MyRecipeBook.Application.UseCases.Recipe.Generate;

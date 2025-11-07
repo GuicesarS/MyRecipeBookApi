@@ -1,6 +1,6 @@
 ﻿using MyRecipeBook.Domain.Dtos;
 
-namespace MyRecipeBook.Domain.Services.OpenAI;
+namespace MyRecipeBook.Domain.Services.GoogleAI;
 
 public interface IGenerateRecipeAI
 {

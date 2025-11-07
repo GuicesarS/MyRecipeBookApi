@@ -7,13 +7,16 @@ using MyRecipeBook.Domain.Repositories.Recipe;
 using MyRecipeBook.Domain.Repositories.User;
 using MyRecipeBook.Domain.Security.Cryptography;
 using MyRecipeBook.Domain.Security.Tokens;
+using MyRecipeBook.Domain.Services.GoogleAI;
 using MyRecipeBook.Domain.Services.LoggedUser;
+using MyRecipeBook.Infrastructure.Configuration;
 using MyRecipeBook.Infrastructure.DataAccess;
 using MyRecipeBook.Infrastructure.DataAccess.Repositories;
 using MyRecipeBook.Infrastructure.Extensions;
 using MyRecipeBook.Infrastructure.Security.Cryptografy;
 using MyRecipeBook.Infrastructure.Security.Tokens.Access.Generator;
 using MyRecipeBook.Infrastructure.Security.Tokens.Access.Validator;
+using MyRecipeBook.Infrastructure.Services.GoogleAI;
 using MyRecipeBook.Infrastructure.Services.LoggedUser;
 using System.Reflection;
 
@@ -27,6 +30,7 @@ public static class DependencyInjectionExtension
         AddPasswordEncrypter(services, configuration);
         AddRepositories(services);
         AddTokens(services, configuration);
+        AddGoogleAI(services,configuration);
         AddLoggerUser(services);
 
         if (configuration.IsUnitTestEnviroment())
@@ -83,5 +87,19 @@ public static class DependencyInjectionExtension
         var additionalKey = configuration.GetValue<string>("Settings:Password:AdditionalKey");
 
         services.AddScoped<IPasswordEncrypter>(option => new Sha512Encripter(additionalKey!));
+    }
+    private static void AddGoogleAI(IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddScoped<IGenerateRecipeAI, GoogleAIService>();
+
+        var key = configuration.GetValue<string>("Settings:GoogleAI:ApiKey");
+
+        // Registra a chave como singleton ou via options
+        services.AddSingleton(new GoogleAIConfig { ApiKey = key });
+
+        // Registra o serviço que faz a chamada REST
+        services.AddScoped<IGenerateRecipeAI, GoogleAIService>();
+
+
     }
 }
