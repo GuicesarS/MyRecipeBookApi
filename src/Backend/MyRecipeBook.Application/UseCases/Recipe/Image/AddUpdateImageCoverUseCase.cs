@@ -1,9 +1,13 @@
 ﻿
+using FileTypeChecker.Extensions;
+using FileTypeChecker.Types;
 using Microsoft.AspNetCore.Http;
+using MyRecipeBook.Domain.Extensions;
 using MyRecipeBook.Domain.Repositories;
 using MyRecipeBook.Domain.Repositories.Recipe;
 using MyRecipeBook.Domain.Services.LoggedUser;
 using MyRecipeBook.Exceptions;
+using MyRecipeBook.Exceptions.ExceptionsBase;
 
 namespace MyRecipeBook.Application.UseCases.Recipe.Image;
 
@@ -29,6 +33,13 @@ public class AddUpdateImageCoverUseCase : IAddUpdateImageCoverUseCase
 
         if (recipe is null)
             throw new KeyNotFoundException(ResourceMessageException.RECIPE_NOT_FOUND);
+
+        var fileStream = file.OpenReadStream();
+
+        if(fileStream.Is<JointPhotographicExpertsGroup>().IsFalse() && fileStream.Is<PortableNetworkGraphic>().IsFalse())
+        {
+            throw new ErrorOnValidationException([ResourceMessageException.ONLY_IMAGES_ACCEPTED]);
+        }
 
     }
 }
