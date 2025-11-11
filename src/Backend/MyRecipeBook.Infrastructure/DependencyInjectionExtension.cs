@@ -1,4 +1,5 @@
-﻿using FluentMigrator.Runner;
+﻿using Azure.Storage.Blobs;
+using FluentMigrator.Runner;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,6 +10,7 @@ using MyRecipeBook.Domain.Security.Cryptography;
 using MyRecipeBook.Domain.Security.Tokens;
 using MyRecipeBook.Domain.Services.GoogleAI;
 using MyRecipeBook.Domain.Services.LoggedUser;
+using MyRecipeBook.Domain.Services.Storage;
 using MyRecipeBook.Infrastructure.Configuration;
 using MyRecipeBook.Infrastructure.DataAccess;
 using MyRecipeBook.Infrastructure.DataAccess.Repositories;
@@ -18,6 +20,7 @@ using MyRecipeBook.Infrastructure.Security.Tokens.Access.Generator;
 using MyRecipeBook.Infrastructure.Security.Tokens.Access.Validator;
 using MyRecipeBook.Infrastructure.Services.GoogleAI;
 using MyRecipeBook.Infrastructure.Services.LoggedUser;
+using MyRecipeBook.Infrastructure.Services.Storage;
 using System.Reflection;
 
 
@@ -31,6 +34,7 @@ public static class DependencyInjectionExtension
         AddRepositories(services);
         AddTokens(services, configuration);
         AddGoogleAI(services,configuration);
+        AddAzureStorage(services, configuration);
         AddLoggerUser(services);
 
         if (configuration.IsUnitTestEnviroment())
@@ -95,11 +99,17 @@ public static class DependencyInjectionExtension
         var key = configuration.GetValue<string>("Settings:GoogleAI:ApiKey");
 
         // Registra a chave como singleton ou via options
-        services.AddSingleton(new GoogleAIConfig { ApiKey = key });
+        services.AddSingleton(new GoogleAIConfig { ApiKey = key! });
 
         // Registra o serviço que faz a chamada REST
         services.AddScoped<IGenerateRecipeAI, GoogleAIService>();
 
 
+    }
+    private static void AddAzureStorage(IServiceCollection services, IConfiguration configuration)
+    {
+        var connectionString = configuration.GetValue<string>("Settings:AzureSettings:BlobStorage:Azure");
+
+        services.AddScoped<IBlobStorageService>(option => new AzureStorageService(new BlobServiceClient(connectionString)));
     }
 }
