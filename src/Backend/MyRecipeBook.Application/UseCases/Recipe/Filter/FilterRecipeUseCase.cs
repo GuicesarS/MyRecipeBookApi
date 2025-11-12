@@ -1,9 +1,11 @@
 ﻿using AutoMapper;
+using MyRecipeBook.Application.Extensions;
 using MyRecipeBook.Communication.Requests;
 using MyRecipeBook.Communication.Responses;
 using MyRecipeBook.Domain.Extensions;
 using MyRecipeBook.Domain.Repositories.Recipe;
 using MyRecipeBook.Domain.Services.LoggedUser;
+using MyRecipeBook.Domain.Services.Storage;
 using MyRecipeBook.Exceptions.ExceptionsBase;
 
 namespace MyRecipeBook.Application.UseCases.Recipe.Filter;
@@ -13,15 +15,18 @@ public class FilterRecipeUseCase : IFilterRecipeUseCase
     private readonly IMapper _mapper;
     private readonly ILoggedUser _logger;
     private readonly IRecipeReadOnlyRepository _repository;
+    private readonly IBlobStorageService _blobStorageService;
 
     public FilterRecipeUseCase(
         IMapper mapper, 
         ILoggedUser loggedUser,
-        IRecipeReadOnlyRepository repository)
+        IRecipeReadOnlyRepository repository,
+        IBlobStorageService blobStorageService)
     {
         _mapper = mapper;
         _logger = loggedUser;
         _repository = repository;
+        _blobStorageService = blobStorageService;
     }
 
     public async Task<ResponseRecipesJson> Execute(RequestFilterRecipeJson request)
@@ -42,7 +47,7 @@ public class FilterRecipeUseCase : IFilterRecipeUseCase
 
         return new ResponseRecipesJson
         {
-            Recipes = _mapper.Map<List<ResponseShortRecipeJson>>(recipes)
+            Recipes = await recipes.MapToShortRecipeJson(loggedUser, _blobStorageService, _mapper)
         };
     }
 
