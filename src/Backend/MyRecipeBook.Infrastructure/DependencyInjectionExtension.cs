@@ -64,6 +64,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IUserReadOnlyRepository, UserRepository>();
         services.AddScoped<IUserWriteOnlyRepository, UserRepository>();
         services.AddScoped<IUserUpdateOnlyRepository, UserRepository>();
+        services.AddScoped<IUserDeleteOnlyRepository, UserRepository>();
         services.AddScoped<IRecipeWriteOnlyRepository, RecipeRepository>();
         services.AddScoped<IRecipeReadOnlyRepository, RecipeRepository>();
         services.AddScoped<IRecipeUpdateOnlyRepository, RecipeRepository>();
@@ -127,6 +128,12 @@ public static class DependencyInjectionExtension
 
         var deleteQueue = new DeleteUserQueue(serviceBusClient.CreateSender("user"));
 
+        var deleteUserProcessor = new DeleteUserProcessor(serviceBusClient.CreateProcessor("user", new ServiceBusProcessorOptions
+        {
+            MaxConcurrentCalls = 1
+        }));
+
+        services.AddSingleton(deleteUserProcessor);
         services.AddScoped<IDeleteUserQueue>(options => deleteQueue);
     }
 }

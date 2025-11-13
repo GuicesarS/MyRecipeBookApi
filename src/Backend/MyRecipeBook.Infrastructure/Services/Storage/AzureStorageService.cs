@@ -51,7 +51,6 @@ public class AzureStorageService : IBlobStorageService
 
         return string.Empty;
     }
-
     public async Task Delete(User user, string fileName)
     {
         var containerClient = _blobServiceClient.GetBlobContainerClient(user.UserIdentifier.ToString());
@@ -61,5 +60,10 @@ public class AzureStorageService : IBlobStorageService
         {
            await containerClient.DeleteBlobIfExistsAsync(fileName);
         }
+    }
+    public async Task DeleteContainer(Guid userIdentifier)
+    {
+        var container = _blobServiceClient.GetBlobContainerClient(userIdentifier.ToString());
+        await container.DeleteIfExistsAsync();
     }
 }
