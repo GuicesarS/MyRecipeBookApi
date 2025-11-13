@@ -1,5 +1,7 @@
-﻿using Azure.Storage.Blobs;
+﻿using Azure.Messaging.ServiceBus;
+using Azure.Storage.Blobs;
 using FluentMigrator.Runner;
+using Google.GenAI;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,6 +13,7 @@ using MyRecipeBook.Domain.Security.Cryptography;
 using MyRecipeBook.Domain.Security.Tokens;
 using MyRecipeBook.Domain.Services.GoogleAI;
 using MyRecipeBook.Domain.Services.LoggedUser;
+using MyRecipeBook.Domain.Services.ServiceBus;
 using MyRecipeBook.Domain.Services.Storage;
 using MyRecipeBook.Infrastructure.Configuration;
 using MyRecipeBook.Infrastructure.DataAccess;
@@ -21,6 +24,7 @@ using MyRecipeBook.Infrastructure.Security.Tokens.Access.Generator;
 using MyRecipeBook.Infrastructure.Security.Tokens.Access.Validator;
 using MyRecipeBook.Infrastructure.Services.GoogleAI;
 using MyRecipeBook.Infrastructure.Services.LoggedUser;
+using MyRecipeBook.Infrastructure.Services.ServiceBus;
 using MyRecipeBook.Infrastructure.Services.Storage;
 using System.Reflection;
 
@@ -36,6 +40,7 @@ public static class DependencyInjectionExtension
         AddTokens(services, configuration);
         AddGoogleAI(services,configuration);
         AddAzureStorage(services, configuration);
+        AddQueueServiceBus(services, configuration);
         AddLoggerUser(services);
 
         if (configuration.IsUnitTestEnviroment())
@@ -45,7 +50,6 @@ public static class DependencyInjectionExtension
         AddFluentMigrator_SqlServer(services, configuration);
         
     }
-
     private static void AddDbContext_SqlServer(IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.ConnectionString();
@@ -54,7 +58,6 @@ public static class DependencyInjectionExtension
             dbContextOptions.UseSqlServer(connectionString);
         });
     }
-
     private static void AddRepositories(IServiceCollection services)
     {
         services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -65,7 +68,6 @@ public static class DependencyInjectionExtension
         services.AddScoped<IRecipeReadOnlyRepository, RecipeRepository>();
         services.AddScoped<IRecipeUpdateOnlyRepository, RecipeRepository>();
     }
-
     private static void AddFluentMigrator_SqlServer(IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.ConnectionString();
@@ -76,7 +78,6 @@ public static class DependencyInjectionExtension
             .ScanIn(Assembly.Load("MyRecipeBook.Infrastructure")).For.All();
         });
     }
-
     private static void AddTokens(IServiceCollection services, IConfiguration configuration)
     {
         var expirationTimeMinutes = configuration.GetValue<uint>("Settings:Jwt:ExpirationTimeMinutes");
@@ -85,7 +86,6 @@ public static class DependencyInjectionExtension
         services.AddScoped<IAccessTokenGenerator>(option => new JWTTokenGenerator(expirationTimeMinutes, signingKey!));
         services.AddScoped<IAccessTokenValidator>(option => new JwtTokenValidator(signingKey!));
     }
-
     private static void AddLoggerUser(IServiceCollection services) => services.AddScoped<ILoggedUser, LoggedUser>();
     private static void AddPasswordEncrypter(IServiceCollection services, IConfiguration configuration)
     {
@@ -115,5 +115,18 @@ public static class DependencyInjectionExtension
         {
             services.AddScoped<IBlobStorageService>(option => new AzureStorageService(new BlobServiceClient(connectionString)));
         }
+    }
+    private static void AddQueueServiceBus(IServiceCollection services, IConfiguration configuration)
+    {
+        var connectionString = configuration.GetValue<string>("Settings:ServiceBus:DeleteUserAccount");
+
+        var serviceBusClient = new ServiceBusClient(connectionString, new ServiceBusClientOptions
+        {
+            TransportType = ServiceBusTransportType.AmqpWebSockets
+        });
+
+        var deleteQueue = new DeleteUserQueue(serviceBusClient.CreateSender("user"));
+
+        services.AddScoped<IDeleteUserQueue>(options => deleteQueue);
     }
 }
