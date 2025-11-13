@@ -119,21 +119,25 @@ public static class DependencyInjectionExtension
     }
     private static void AddQueueServiceBus(IServiceCollection services, IConfiguration configuration)
     {
-        var connectionString = configuration.GetValue<string>("Settings:ServiceBus:DeleteUserAccount");
+        var connectionString = configuration.GetValue<string>("Settings:ServiceBus:DeleteUserAccount")!;
 
-        var serviceBusClient = new ServiceBusClient(connectionString, new ServiceBusClientOptions
+        if (string.IsNullOrWhiteSpace(connectionString))
+            return;
+
+        var client = new ServiceBusClient(connectionString, new ServiceBusClientOptions
         {
             TransportType = ServiceBusTransportType.AmqpWebSockets
         });
 
-        var deleteQueue = new DeleteUserQueue(serviceBusClient.CreateSender("user"));
+        var deleteQueue = new DeleteUserQueue(client.CreateSender("user"));
 
-        var deleteUserProcessor = new DeleteUserProcessor(serviceBusClient.CreateProcessor("user", new ServiceBusProcessorOptions
+        var deleteUserProcessor = new DeleteUserProcessor(client.CreateProcessor("user", new ServiceBusProcessorOptions
         {
             MaxConcurrentCalls = 1
         }));
 
         services.AddSingleton(deleteUserProcessor);
+
         services.AddScoped<IDeleteUserQueue>(options => deleteQueue);
     }
 }

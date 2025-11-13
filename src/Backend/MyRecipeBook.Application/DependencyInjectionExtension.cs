@@ -64,7 +64,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IGenerateRecipeUseCase, GenerateRecipeUseCase>();
         services.AddScoped<IAddUpdateImageCoverUseCase, AddUpdateImageCoverUseCase>();
         services.AddScoped<IRequestDeleteUseCase, RequestDeleteUseCase>();
-        services.AddScoped<IDeleteUserAccountIseCase, DeleteUserAccountIseCase>();
+        services.AddScoped<IDeleteUserAccountUseCase, DeleteUserAccountUseCase>();
 
     }
 }

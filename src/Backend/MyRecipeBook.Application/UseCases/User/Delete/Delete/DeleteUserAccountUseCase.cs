@@ -5,13 +5,13 @@ using MyRecipeBook.Domain.Services.Storage;
 
 namespace MyRecipeBook.Application.UseCases.User.Delete.Delete;
 
-public class DeleteUserAccountIseCase : IDeleteUserAccountIseCase
+public class DeleteUserAccountUseCase : IDeleteUserAccountUseCase
 {
     private readonly IUserDeleteOnlyRepository _repository;
     private readonly IUnitOfWork _unitOfWork;
     private readonly IBlobStorageService _blobStorageService;
 
-    public DeleteUserAccountIseCase(
+    public DeleteUserAccountUseCase(
         IUserDeleteOnlyRepository repository,
         IUnitOfWork unitOfWork,
         IBlobStorageService blobStorageService)

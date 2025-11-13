@@ -60,7 +60,11 @@ builder.Services.AddScoped<ITokenProvider, HttpContextTokenValue>();
 builder.Services.AddRouting(options => options.LowercaseUrls = true);
 builder.Services.AddHttpContextAccessor();
 
-builder.Services.AddHostedService<DeleteUserService>();
+
+if (!builder.Configuration.IsUnitTestEnviroment())
+{
+    builder.Services.AddHostedService<DeleteUserService>();
+}
    
 var app = builder.Build();
 

@@ -31,7 +31,7 @@ public class DeleteUserService : BackgroundService
         var userIdentifier = Guid.Parse(message);
 
         var scope = _services.CreateScope();
-        var deleteUserUseCase = scope.ServiceProvider.GetRequiredService<IDeleteUserAccountIseCase>();
+        var deleteUserUseCase = scope.ServiceProvider.GetRequiredService<IDeleteUserAccountUseCase>();
 
         await deleteUserUseCase.Execute(userIdentifier);
     }
