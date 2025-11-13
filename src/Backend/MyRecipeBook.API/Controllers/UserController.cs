@@ -55,5 +55,13 @@ public class UserController : MyRecipeBookBaseController
         await useCase.Execute(request);
         return NoContent();
     }
-    
+
+    [HttpDelete]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [AuthenticatedUser]
+    public async Task<IActionResult> Delete([FromServices] IRequestDeleteUseCase useCase)
+    {
+        await useCase.Execute();
+        return NoContent();
+    }
 }
