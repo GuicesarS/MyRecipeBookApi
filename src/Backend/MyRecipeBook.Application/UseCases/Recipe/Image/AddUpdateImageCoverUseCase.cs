@@ -37,7 +37,7 @@ public class AddUpdateImageCoverUseCase : IAddUpdateImageCoverUseCase
         var recipe = await _repository.GetRecipeById(loggedUser, recipeId);
 
         if (recipe is null)
-            throw new KeyNotFoundException(ResourceMessageException.RECIPE_NOT_FOUND);
+            throw new NotFoundException(ResourceMessageException.RECIPE_NOT_FOUND);
 
         var fileStream = file.OpenReadStream();
 

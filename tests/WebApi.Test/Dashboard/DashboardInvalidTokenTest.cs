@@ -1,7 +1,7 @@
 ﻿using CommonTestUtilities.Tokens;
 using FluentAssertions;
 
-namespace WebApi.Test.Recipe;
+namespace WebApi.Test.Dashboard;
 
 public class DashboardInvalidTokenTest : MyRecipeBookClassFixture
 {
