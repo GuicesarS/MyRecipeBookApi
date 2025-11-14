@@ -17,5 +17,11 @@ public class UserReadOnlyRepositoryBuilder
     {
         _repository.Setup(repository => repository.GetByEmailAndPassword(user.Email, user.Password)).ReturnsAsync(user);
     }
+
+    public void GetByEmailReturn(User? user)
+    {
+        _repository.Setup(repository => repository.GetByEmail(It.IsAny<string>()))
+            .ReturnsAsync(user);
+    }
     public IUserReadOnlyRepository Build() => _repository.Object;
 }
