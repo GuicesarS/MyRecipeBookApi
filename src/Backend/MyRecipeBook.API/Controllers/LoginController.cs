@@ -1,7 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Google;
+using Microsoft.AspNetCore.Mvc;
 using MyRecipeBook.Application.UseCases.Login.DoLogin;
 using MyRecipeBook.Communication.Requests;
 using MyRecipeBook.Communication.Responses;
+using System.Security.Claims;
 
 namespace MyRecipeBook.API.Controllers
 {
@@ -16,6 +19,28 @@ namespace MyRecipeBook.API.Controllers
             var response = await useCase.Execute(request);
 
             return Ok(response);
+        }
+
+        [HttpGet]
+        [Route("google")]
+        public async Task<IActionResult> LoginGoogle(string returnUrl)
+        {
+            var auth = await Request.HttpContext.AuthenticateAsync(GoogleDefaults.AuthenticationScheme);
+
+            if(IsNotAuthenticated(auth))
+            {
+                return Challenge(GoogleDefaults.AuthenticationScheme);
+            }
+            else
+            {
+                var claims = auth.Principal!.Identities.First().Claims;
+
+                var name = claims.First(c => c.Type == ClaimTypes.Name).Value;
+                var email = claims.First(c => c.Type == ClaimTypes.Email).Value;
+
+                return Redirect(returnUrl);
+            }
+
         }
     }
 }
