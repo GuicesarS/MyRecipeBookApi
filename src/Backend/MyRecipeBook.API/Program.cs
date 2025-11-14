@@ -6,6 +6,7 @@ using MyRecipeBook.API.Filters;
 using MyRecipeBook.API.Middleware;
 using MyRecipeBook.API.Token;
 using MyRecipeBook.Application;
+using MyRecipeBook.Domain.Extensions;
 using MyRecipeBook.Domain.Security.Tokens;
 using MyRecipeBook.Infrastructure;
 using MyRecipeBook.Infrastructure.Extensions;
@@ -62,12 +63,12 @@ builder.Services.AddRouting(options => options.LowercaseUrls = true);
 builder.Services.AddHttpContextAccessor();
 
 
-if (!builder.Configuration.IsUnitTestEnviroment())
+if (builder.Configuration.IsUnitTestEnviroment().IsFalse())
 {
     builder.Services.AddHostedService<DeleteUserService>();
-}
 
-AddGoogleAuthentication();
+    AddGoogleAuthentication();
+}
 
 var app = builder.Build();
 
