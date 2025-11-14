@@ -42,4 +42,12 @@ public class UserRepository : IUserReadOnlyRepository, IUserWriteOnlyRepository,
 
         _dbContext.Users.Remove(user);
     }
+
+    public async Task<User?> GetByEmail(string email)
+    {
+       return await _dbContext
+            .Users
+            .AsNoTracking()
+            .FirstOrDefaultAsync(user => user.Email.Equals(email) && user.Active);
+    }
 }
