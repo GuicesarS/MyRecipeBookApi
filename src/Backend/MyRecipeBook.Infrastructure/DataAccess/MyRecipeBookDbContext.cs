@@ -9,6 +9,7 @@ public class MyRecipeBookDbContext : DbContext
 
     public DbSet<User> Users { get; set; } = null!;
     public DbSet<Recipe> Recipes { get; set; } = null!;
+    public DbSet<RefreshTokens> RefreshTokens { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

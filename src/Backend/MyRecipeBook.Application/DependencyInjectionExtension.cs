@@ -11,6 +11,7 @@ using MyRecipeBook.Application.UseCases.Recipe.GetbyId;
 using MyRecipeBook.Application.UseCases.Recipe.Image;
 using MyRecipeBook.Application.UseCases.Recipe.Register;
 using MyRecipeBook.Application.UseCases.Recipe.Update;
+using MyRecipeBook.Application.UseCases.Token;
 using MyRecipeBook.Application.UseCases.User.ChangePassoword;
 using MyRecipeBook.Application.UseCases.User.ChangePassword;
 using MyRecipeBook.Application.UseCases.User.Delete.Delete;
@@ -67,6 +68,8 @@ public static class DependencyInjectionExtension
         services.AddScoped<IRequestDeleteUseCase, RequestDeleteUseCase>();
         services.AddScoped<IDeleteUserAccountUseCase, DeleteUserAccountUseCase>();
         services.AddScoped<IExternalLoginUseCase, ExternalLoginUseCase>();
+        services.AddScoped<IUseRefreshTokenUseCase, UseRefreshTokenUseCase>();
+
 
     }
 }
