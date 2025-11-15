@@ -38,7 +38,7 @@ public class GoogleAIService : IGenerateRecipeAI
                  }
         };
 
-        var endpoint = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={_config.ApiKey}"; // endpoint e sua chave aqui (chave inserida no appsettings.json conforme o professor orientou)
+        var endpoint = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={_config.ApiKey}";
 
         using var httpClient = new HttpClient();
         var response = await httpClient.PostAsJsonAsync(endpoint, messages);

@@ -5,6 +5,6 @@ namespace CommonTestUtilities.Cryptography;
 
 public class PasswordEncripterBuilder
 {
-    public static IPasswordEncrypter Build() => new Sha512Encripter("abc1234");
+    public static IPasswordEncrypter Build() => new BCryptNet();
    
 }

@@ -47,12 +47,10 @@ public class ChangePasswordUseCase : IChangePasswordUseCase
     {
         var result = new ChangePasswordValidator().Validate(request);
 
-        var currentPassowordEncrypted = _passwordEncripter.Encrypt(request.Password);
-
-        if (currentPassowordEncrypted.Equals(loggedUser.Password).IsFalse())
+        if (_passwordEncripter.IsValid(request.Password, loggedUser.Password).IsFalse())
             result.Errors.Add(new FluentValidation.Results.ValidationFailure(string.Empty, ResourceMessageException.PASSWORD_DIFFERENT_CURRENT_PASSWORD));
-   
-        if(result.IsValid.IsFalse())
+
+        if (result.IsValid.IsFalse())
             throw new ErrorOnValidationException(result.Errors.Select(e => e.ErrorMessage).ToList());
     }
 }

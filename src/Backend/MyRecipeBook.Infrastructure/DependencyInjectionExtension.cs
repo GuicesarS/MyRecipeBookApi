@@ -35,7 +35,7 @@ public static class DependencyInjectionExtension
 {
     public static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        AddPasswordEncrypter(services, configuration);
+        AddPasswordEncrypter(services);
         AddRepositories(services);
         AddTokens(services, configuration);
         AddGoogleAI(services,configuration);
@@ -88,11 +88,9 @@ public static class DependencyInjectionExtension
         services.AddScoped<IAccessTokenValidator>(option => new JwtTokenValidator(signingKey!));
     }
     private static void AddLoggerUser(IServiceCollection services) => services.AddScoped<ILoggedUser, LoggedUser>();
-    private static void AddPasswordEncrypter(IServiceCollection services, IConfiguration configuration)
-    {
-        var additionalKey = configuration.GetValue<string>("Settings:Password:AdditionalKey");
-
-        services.AddScoped<IPasswordEncrypter>(option => new Sha512Encripter(additionalKey!));
+    private static void AddPasswordEncrypter(IServiceCollection services)
+    { 
+        services.AddScoped<IPasswordEncrypter, BCryptNet>();
     }
     private static void AddGoogleAI(IServiceCollection services, IConfiguration configuration)
     {
