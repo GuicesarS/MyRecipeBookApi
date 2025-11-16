@@ -62,13 +62,22 @@ builder.Services.AddScoped<ITokenProvider, HttpContextTokenValue>();
 builder.Services.AddRouting(options => options.LowercaseUrls = true);
 builder.Services.AddHttpContextAccessor();
 
+var serviceBusConnection = builder.Configuration.GetValue<string>("Settings:ServiceBus:DeleteUserAccount");
 
-if (builder.Configuration.IsUnitTestEnviroment().IsFalse())
+if (builder.Configuration.IsUnitTestEnviroment().IsFalse() &&
+    !string.IsNullOrWhiteSpace(serviceBusConnection))
 {
     builder.Services.AddHostedService<DeleteUserService>();
 
     AddGoogleAuthentication();
 }
+
+//if (builder.Configuration.IsUnitTestEnviroment().IsFalse())
+//{
+//    builder.Services.AddHostedService<DeleteUserService>();
+
+    
+//}
 
 var app = builder.Build();
 
