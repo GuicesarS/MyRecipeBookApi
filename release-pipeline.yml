@@ -1,0 +1,26 @@
+trigger:
+- master
+
+variables:
+  dockerRegistryServiceConnection: '66eff934-6baf-435a-9fe1-394abba4b5d1'
+  imageRepository: 'apimyecipebook'
+  containerRegistry: 'apimyrecipebookgui.azurecr.io'
+  dockerfilePath: 'Dockerfile'
+  tag: '$(Build.BuildId)'
+
+  pool:
+      vmImage: $(vmImageName)
+
+  steps:
+    - task: Docker@2
+      displayName: Build and push an image to container registry
+      inputs:
+        command: buildAndPush
+        repository: $(imageRepository)
+        dockerfile: $(dockerfilePath)
+        containerRegistry: $(dockerRegistryServiceConnection)
+        tags: |
+          latest
+          $(tag)
+    
+    
