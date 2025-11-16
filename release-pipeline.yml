@@ -8,19 +8,27 @@ variables:
   dockerfilePath: 'Dockerfile'
   tag: '$(Build.BuildId)'
 
-  pool:
-      vmImage: $(vmImageName)
+pool:
+      vmImage: 'ubuntu-latest'
 
-  steps:
-    - task: Docker@2
-      displayName: Build and push an image to container registry
-      inputs:
-        command: buildAndPush
-        repository: $(imageRepository)
-        dockerfile: $(dockerfilePath)
-        containerRegistry: $(dockerRegistryServiceConnection)
-        tags: |
-          latest
-          $(tag)
+steps:
+- task: DownloadSecureFile@1
+  displayName: Donwload appsettings.json
+  name: appsettings
+  inputs: 
+    secureFile: 'appsettings.Production.json'
+
+- script: |
+    cp $(appsettings.secureFilePath) src/Backend/MyRecipeBook.API
+- task: Docker@2
+  displayName: Build and push an image to container registry
+  inputs:
+   command: buildAndPush
+   repository: $(imageRepository)
+   dockerfile: $(dockerfilePath)
+   containerRegistry: $(dockerRegistryServiceConnection)
+   tags: |
+    latest
+    $(tag)
     
     
