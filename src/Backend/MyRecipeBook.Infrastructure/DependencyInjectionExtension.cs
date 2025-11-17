@@ -120,13 +120,20 @@ public static class DependencyInjectionExtension
         {
             services.AddScoped<IBlobStorageService>(option => new AzureStorageService(new BlobServiceClient(connectionString)));
         }
+        else
+        {
+            services.AddScoped<IBlobStorageService, LocalStorageService>();
+        }
     }
     private static void AddQueueServiceBus(IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetValue<string>("Settings:ServiceBus:DeleteUserAccount")!;
 
         if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            services.AddScoped<IDeleteUserQueue, FakeDeleteUserQueue>();
             return;
+        }
 
         var client = new ServiceBusClient(connectionString, new ServiceBusClientOptions
         {
@@ -135,10 +142,9 @@ public static class DependencyInjectionExtension
 
         var deleteQueue = new DeleteUserQueue(client.CreateSender("user"));
 
-        var deleteUserProcessor = new DeleteUserProcessor(client.CreateProcessor("user", new ServiceBusProcessorOptions
-        {
-            MaxConcurrentCalls = 1
-        }));
+        var deleteUserProcessor = new DeleteUserProcessor(
+            client.CreateProcessor("user", new ServiceBusProcessorOptions { MaxConcurrentCalls = 1 })
+        );
 
         services.AddSingleton(deleteUserProcessor);
 

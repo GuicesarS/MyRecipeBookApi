@@ -19,13 +19,13 @@
 	    <Generator>PublicResXFileCodeGenerator</Generator>
 	  </EmbeddedResource>
 	  <EmbeddedResource Update="Services\GoogleAI\ResourceGoogleAI.fr.resx">
-	    <Generator>PublicResXFileCodeGenerator</Generator>
+	    <Generator></Generator>
 	  </EmbeddedResource>
 	  <EmbeddedResource Update="Services\GoogleAI\ResourceGoogleAI.pt-BR.resx">
-	    <Generator>PublicResXFileCodeGenerator</Generator>
+	    <Generator></Generator>
 	  </EmbeddedResource>
 	  <EmbeddedResource Update="Services\GoogleAI\ResourceGoogleAI.pt-PT.resx">
-	    <Generator>PublicResXFileCodeGenerator</Generator>
+	    <Generator></Generator>
 	  </EmbeddedResource>
 	  <EmbeddedResource Update="Services\GoogleAI\ResourceGoogleAI.resx">
 		  <Generator>PublicResXFileCodeGenerator</Generator>
