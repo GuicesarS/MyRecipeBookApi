@@ -1,8 +1,10 @@
 # 🍳 My Recipe Book API
 
+[![CI](https://github.com/GuicesarS/MyRecipeBookApi/actions/workflows/ci.yml/badge.svg)](https://github.com/GuicesarS/MyRecipeBookApi/actions/workflows/ci.yml)
+
 
 ## 📖 Sobre o Projeto
-O **My Recipe Book API** é uma aplicação desenvolvida em **.NET Core** para quem ama cozinhar e compartilhar receitas.  
+O **My Recipe Book API** é uma aplicação desenvolvida em **.NET 8** para quem ama cozinhar e compartilhar receitas.  
 A ideia é simples: permitir que usuários cadastrem suas receitas, organizem ingredientes e instruções, e tornem a experiência culinária mais prática e divertida.
 
 ---
@@ -19,7 +21,7 @@ A ideia é simples: permitir que usuários cadastrem suas receitas, organizem in
 ---
 
 ## 🛠️ Tecnologias Utilizadas
-- **.NET Core 6+**  
+- **.NET 8**  
 - **Entity Framework Core**  
 - **SQLServer**  
 - **Swagger**  
@@ -37,6 +39,15 @@ A ideia é simples: permitir que usuários cadastrem suas receitas, organizem in
 - 🧪 **Testes Unitários e de Integração**: garantia de qualidade  
 - 🌱 **Migrações de Banco de Dados**: evolução controlada do schema  
 
+| Pasta | Conteúdo |
+| --- | --- |
+| `src/Backend/MyRecipeBook.API` | Controllers, filtros e configuração da API |
+| `src/Backend/MyRecipeBook.Application` | Casos de uso e validações |
+| `src/Backend/MyRecipeBook.Domain` | Entidades e contratos |
+| `src/Backend/MyRecipeBook.Infrastructure` | Acesso a dados e serviços externos |
+| `src/Shared` | Requests, responses e exceções |
+| `tests` | Testes de casos de uso, validadores e integração da API |
+
 ---
 
 ## ⚡ Getting Started
@@ -45,7 +56,16 @@ A ideia é simples: permitir que usuários cadastrem suas receitas, organizem in
 git clone https://github.com/GuicesarS/MyRecipeBookApi
 ```
 
-Configure o arquivo `appsettings.Development.json` com suas credenciais de banco de dados.  
-Depois, execute a API e aproveite 🚀
+Configure as suas credenciais com variáveis de ambiente, por exemplo `ConnectionStrings__Connection` e `Settings__Jwt__SigningKey`. **Nunca faça commit de credenciais reais.**
+
+```bash
+dotnet run --project src/Backend/MyRecipeBook.API
+```
+
+### 🧪 Testes
+Os testes não precisam de banco de dados nem de serviços externos:
+```bash
+dotnet test MyRecipeBook.sln
+```
 
 ---
