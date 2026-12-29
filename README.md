@@ -1,5 +1,7 @@
 # 🍳 My Recipe Book API
 
+🇧🇷 Português · [🇺🇸 English](./README.en.md)
+
 [![CI](https://github.com/GuicesarS/MyRecipeBookApi/actions/workflows/ci.yml/badge.svg)](https://github.com/GuicesarS/MyRecipeBookApi/actions/workflows/ci.yml)
 
 
@@ -27,7 +29,6 @@ A ideia é simples: permitir que usuários cadastrem suas receitas, organizem in
 - **Swagger**  
 - **Docker**  
 - **Azure DevOps & Pipelines**  
-- **SonarCloud**
 - **FluentValidation**  
 - **GitFlow**  
 
@@ -56,7 +57,15 @@ A ideia é simples: permitir que usuários cadastrem suas receitas, organizem in
 git clone https://github.com/GuicesarS/MyRecipeBookApi
 ```
 
-Configure as suas credenciais com variáveis de ambiente, por exemplo `ConnectionStrings__Connection` e `Settings__Jwt__SigningKey`. **Nunca faça commit de credenciais reais.**
+Configure os segredos com `dotnet user-secrets` (ou variáveis de ambiente, por exemplo `Settings__Jwt__SigningKey`). As chaves disponíveis estão em `appsettings.Example.json`. **Nunca faça commit de credenciais reais.**
+
+```bash
+cd src/Backend/MyRecipeBook.API
+dotnet user-secrets set "Settings:Jwt:SigningKey" "<chave aleatória com pelo menos 32 caracteres>"
+cd ../../..
+```
+
+Em desenvolvimento, a API usa o SQL Server local com autenticação do Windows. Para outro servidor, defina também `ConnectionStrings:Connection`.
 
 ```bash
 dotnet run --project src/Backend/MyRecipeBook.API
