@@ -15,9 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '8.0.x'
 
@@ -29,3 +29,26 @@ jobs:
 
       - name: Test
         run: dotnet test MyRecipeBook.sln --configuration Release --no-build
+
+  docker:
+    name: Docker image starts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build -t myrecipebook-api .
+
+      # InMemoryTest evita a ligação ao SQL Server: aqui só se confirma que o
+      # contentor arranca com o runtime certo e responde a pedidos HTTP.
+      - name: Start container and check that it answers
+        run: |
+          docker run -d --name api -p 8080:8080 \
+            -e InMemoryTest=true \
+            -e Settings__Jwt__SigningKey="$(openssl rand -hex 32)" \
+            -e Settings__Jwt__ExpirationTimeMinutes=5 \
+            myrecipebook-api
+          curl --silent --show-error --output /dev/null --retry 15 --retry-delay 1 --retry-all-errors http://localhost:8080/ \
+            || { docker logs api; exit 1; }
+          test "$(docker inspect -f '{{.State.Running}}' api)" = "true"
